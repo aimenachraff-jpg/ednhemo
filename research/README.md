@@ -24,6 +24,8 @@ detection, and at what cost in false alarms?
 | `notebooks/` | The six required notebooks (`01`–`06`), the inference notebook (`07`) and `utils.py` |
 | `results/` | Official per-lesion, per-scan, per-class CSVs and `comparaison.json` |
 | `reports/` | One-page report, final report (5 pages), state-of-the-art matrix, A4 summary |
+| `tools/` | Reusable analysis scripts, including `analyze_false_positives.py` |
+| `false-positive-analysis/` | Lesion-level false-positive tables, heatmaps and audit (`readme.md`, `AUDIT.md`) |
 | `../docs/images/` | Figures used in the README and the reports |
 
 ## Official results

@@ -1,0 +1,2269 @@
+{
+  "config": "socle",
+  "title": "EDNhemo lesion-level false-positive analysis",
+  "protocol": {
+    "reference_script": "evaluation_commune.py (official, unmodified)",
+    "connectivity": "26-connected 3D components",
+    "minimum_component_volume_ml": 0.01,
+    "detection_rule": "GT lesion (>= min volume) detected when >=1 raw predicted voxel overlaps it.",
+    "false_positive_rule": "Predicted component (>= min volume) is FP when it touches no GT voxel at all.",
+    "voxel_volume_source": "GT NIfTI header zooms"
+  },
+  "inputs": {
+    "predictions": "C:\\aymen\\master 2\\imed\\Mini-projet M2 \u2013 Petites h\u00e9morragies\\masques\\socle",
+    "ground_truth": "C:\\aymen\\master 2\\imed\\Mini-projet M2 \u2013 Petites h\u00e9morragies\\data\\label_192\\ground truths",
+    "scan_list": "['ID_0237f3c9_ID_40015688b9', 'ID_029ebbea_ID_563afa0901', 'ID_02b882cc_ID_a4892e60ae', 'ID_02f779fb_ID_c4d7f33559', 'ID_041e6601_ID_1fa1d20bba', 'ID_0492041f_ID_b4fcf2f799', 'ID_07365cde_ID_8e661b8f07', 'ID_0b10cbee_ID_f91d6a7cd2', 'ID_10beb45f_ID_7184e80f09', 'ID_1653b22b_ID_c35cd0de73', 'ID_18747540_ID_1eb1de9633', 'ID_1879071b_ID_4b8e1377e7', 'ID_199b0a56_ID_09e623e993', 'ID_19d26713_ID_9f54cdc920', 'ID_268b38fe_ID_d747ae3ffb', 'ID_2931ca43_ID_2a2b28e0ab', 'ID_2e21c3f3_ID_bc8f99a0cc', 'ID_3343ddf2_ID_fddff2e9c1', 'ID_39bdd84b_ID_a318f304e4', 'ID_39e94772_ID_f1a5ef6a24', 'ID_3bda60be_ID_067209cc9a', 'ID_3be7cc35_ID_cf2643c5a8', 'ID_3dab46e7_ID_e837f87e46', 'ID_4681a956_ID_5b133aa2c0', 'ID_46cd34ad_ID_3003623499', 'ID_4a16396b_ID_1f3e0c2c5c', 'ID_4e227c9c_ID_d8607fa88e', 'ID_5117f9bf_ID_14d96feecf', 'ID_55742eb7_ID_7d5ad548ca', 'ID_56faaf6f_ID_dd8f688dff', 'ID_58d2ebfa_ID_76487f508f', 'ID_5910d129_ID_094eb98167', 'ID_5adb32dc_ID_35dd6d3d56', 'ID_5ca2154a_ID_d4984e0dcc', 'ID_63862d24_ID_24f0f2ff02', 'ID_66a9a60e_ID_3a4f389a07', 'ID_693f2d48_ID_06a88c0e8b', 'ID_6bb6dd02_ID_dd6370b417', 'ID_6c70bf18_ID_3915fd7d41', 'ID_6c85adda_ID_86bc0ab248', 'ID_75448f16_ID_780b14c9d7', 'ID_77cd921b_ID_e0d0a5f299', 'ID_7860208e_ID_f68c193b69', 'ID_790acb3f_ID_c294f81468', 'ID_7d5594ff_ID_cb535d3e8b', 'ID_7db5845a_ID_0c7cd6982b', 'ID_7f065b1e_ID_4c02f6eaaf', 'ID_80b8d734_ID_f599f2d14b', 'ID_811a274b_ID_fa1c9402fb', 'ID_82cfc6a8_ID_da93401499', 'ID_83a07ec6_ID_ef148a90ed', 'ID_85f42dd5_ID_a0ef1a9eaf', 'ID_87e60d98_ID_0c2d2758ae', 'ID_8e8df8c0_ID_857231e0c6', 'ID_90b88b8b_ID_8d39c61ccd', 'ID_92ef7cc4_ID_b0c4006e93', 'ID_96cd5341_ID_41b80bd3ec', 'ID_981d95a4_ID_ec08553ddc', 'ID_997f19cf_ID_8fc04eb1f5', 'ID_9a8ad2df_ID_0ec627c99a', 'ID_9dce269b_ID_4191982e02', 'ID_9e0eaeeb_ID_be5b5b11eb', 'ID_9ed18606_ID_8cfe740d83', 'ID_a40e10b0_ID_18c55dad14', 'ID_a429fd9a_ID_2eabc43f3d', 'ID_a72de500_ID_87b2b4fc60', 'ID_a768755c_ID_3541b002ac', 'ID_ab1ba874_ID_0c1c9bf0ae', 'ID_acaa9bd1_ID_02fe96388e', 'ID_b14c7e8b_ID_fe3a6804e3', 'ID_b1d5d5e8_ID_4cfa36b63f', 'ID_b367130b_ID_debc60a9ba', 'ID_b80aec97_ID_2aa91505e6', 'ID_b92014da_ID_a9310805a0', 'ID_b972b07f_ID_b5ace7f563', 'ID_c488fbef_ID_ae4af6dd21', 'ID_c5479170_ID_6cc8f5463a', 'ID_c91d516c_ID_2d2f3d2953', 'ID_c9d6fdc6_ID_7f09be285d', 'ID_cdaa21cb_ID_a5f7ae30f1', 'ID_cf8f428f_ID_61ec5a3e22', 'ID_d02f2ee1_ID_a732858fcd', 'ID_d29d246b_ID_6121b401e7', 'ID_d2deede6_ID_799247e354', 'ID_d8e67d7d_ID_c182bd8176', 'ID_d9675573_ID_02237f7694', 'ID_dd3d7720_ID_6a88b9c0eb', 'ID_df3f0a7d_ID_fbcdf807a8', 'ID_df935041_ID_32b8592d2c', 'ID_e566ef9b_ID_439ce9720b', 'ID_ea687366_ID_452c5f1f8c', 'ID_eac5718d_ID_5a2b7690df', 'ID_eb093f57_ID_0e2b33b4c9', 'ID_f1a342da_ID_13d6f969d2', 'ID_f335b6db_ID_d180629430', 'ID_faa3c13d_ID_c31106b8dc']"
+  },
+  "n_scans": 96,
+  "n_ground_truth_lesions": 864,
+  "n_detected_ground_truth_lesions": 362,
+  "n_missed_ground_truth_lesions": 502,
+  "lesion_sensitivity": 0.418981,
+  "n_predicted_components": 820,
+  "n_false_positive_components": 329,
+  "false_positives_per_scan": 3.427083,
+  "false_positives_by_size_class": {
+    "< 0,1 mL": 186,
+    "0,1 \u00e0 1 mL": 119,
+    "1 \u00e0 5 mL": 24,
+    "> 5 mL": 0
+  },
+  "mean_false_positive_volume_ml": 0.300296,
+  "median_false_positive_volume_ml": 0.077486,
+  "mean_dice": 0.509783,
+  "n_gt_lesions_detected_by_subthreshold_only": 12,
+  "n_predicted_components_overlapping_ignored_gt": 1,
+  "limitations": [
+    "Paired masks must have identical shape; affines are checked but not resampled.",
+    "Heatmap uses normalized voxel coordinates, not anatomical regions.",
+    "Confidence is blank because binary masks contain no probability map.",
+    "Predicted components overlapping a GT annotation below the volume floor are not counted as FP, following the official rule (raw GT binary).",
+    "Metrics are only comparable on the official held-out test split, seed 36."
+  ],
+  "per_scan": [
+    {
+      "scan_id": "ID_0237f3c9_ID_40015688b9",
+      "shape": [
+        512,
+        512,
+        28
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.288000106811523
+      ],
+      "voxel_ml": 0.0012607562405467462,
+      "affine_ok": true,
+      "n_gt_lesions": 1,
+      "n_detected_gt_lesions": 1,
+      "n_missed_gt_lesions": 0,
+      "n_predicted_components": 5,
+      "n_predicted_components_all": 5,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 4,
+      "dice": 0.86106
+    },
+    {
+      "scan_id": "ID_029ebbea_ID_563afa0901",
+      "shape": [
+        512,
+        512,
+        28
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.392673492431641
+      ],
+      "voxel_ml": 0.0012857122960448788,
+      "affine_ok": true,
+      "n_gt_lesions": 2,
+      "n_detected_gt_lesions": 2,
+      "n_missed_gt_lesions": 0,
+      "n_predicted_components": 5,
+      "n_predicted_components_all": 5,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 2,
+      "dice": 0.377823
+    },
+    {
+      "scan_id": "ID_02b882cc_ID_a4892e60ae",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.392673492431641
+      ],
+      "voxel_ml": 0.0012857122960448788,
+      "affine_ok": true,
+      "n_gt_lesions": 13,
+      "n_detected_gt_lesions": 10,
+      "n_missed_gt_lesions": 3,
+      "n_predicted_components": 14,
+      "n_predicted_components_all": 16,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 8,
+      "dice": 0.870307
+    },
+    {
+      "scan_id": "ID_02f779fb_ID_c4d7f33559",
+      "shape": [
+        512,
+        512,
+        31
+      ],
+      "spacing_mm": [
+        0.48828125,
+        0.48828125,
+        5.0
+      ],
+      "voxel_ml": 0.0011920928955078125,
+      "affine_ok": true,
+      "n_gt_lesions": 2,
+      "n_detected_gt_lesions": 2,
+      "n_missed_gt_lesions": 0,
+      "n_predicted_components": 3,
+      "n_predicted_components_all": 3,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 1,
+      "dice": 0.791111
+    },
+    {
+      "scan_id": "ID_041e6601_ID_1fa1d20bba",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.390625,
+        0.390625,
+        5.0
+      ],
+      "voxel_ml": 0.000762939453125,
+      "affine_ok": true,
+      "n_gt_lesions": 4,
+      "n_detected_gt_lesions": 4,
+      "n_missed_gt_lesions": 0,
+      "n_predicted_components": 22,
+      "n_predicted_components_all": 23,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 18,
+      "dice": 0.474947
+    },
+    {
+      "scan_id": "ID_0492041f_ID_b4fcf2f799",
+      "shape": [
+        512,
+        512,
+        36
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.027002334594727
+      ],
+      "voxel_ml": 0.0011985295833144088,
+      "affine_ok": true,
+      "n_gt_lesions": 6,
+      "n_detected_gt_lesions": 4,
+      "n_missed_gt_lesions": 2,
+      "n_predicted_components": 5,
+      "n_predicted_components_all": 5,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 0,
+      "dice": 0.840319
+    },
+    {
+      "scan_id": "ID_07365cde_ID_8e661b8f07",
+      "shape": [
+        512,
+        512,
+        30
+      ],
+      "spacing_mm": [
+        0.48828125,
+        0.48828125,
+        5.47314453125
+      ],
+      "voxel_ml": 0.0013048993423581123,
+      "affine_ok": true,
+      "n_gt_lesions": 1,
+      "n_detected_gt_lesions": 1,
+      "n_missed_gt_lesions": 0,
+      "n_predicted_components": 2,
+      "n_predicted_components_all": 3,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 1,
+      "dice": 0.938445
+    },
+    {
+      "scan_id": "ID_0b10cbee_ID_f91d6a7cd2",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.228458404541016
+      ],
+      "voxel_ml": 0.0012465604063572528,
+      "affine_ok": true,
+      "n_gt_lesions": 1,
+      "n_detected_gt_lesions": 0,
+      "n_missed_gt_lesions": 1,
+      "n_predicted_components": 1,
+      "n_predicted_components_all": 1,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 1,
+      "dice": 0.0
+    },
+    {
+      "scan_id": "ID_10beb45f_ID_7184e80f09",
+      "shape": [
+        512,
+        512,
+        28
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.062324523925781
+      ],
+      "voxel_ml": 0.001206951041281389,
+      "affine_ok": true,
+      "n_gt_lesions": 1,
+      "n_detected_gt_lesions": 0,
+      "n_missed_gt_lesions": 1,
+      "n_predicted_components": 0,
+      "n_predicted_components_all": 0,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 0,
+      "dice": 0.0
+    },
+    {
+      "scan_id": "ID_1653b22b_ID_c35cd0de73",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.243000030517578
+      ],
+      "voxel_ml": 0.001250027396774676,
+      "affine_ok": true,
+      "n_gt_lesions": 20,
+      "n_detected_gt_lesions": 2,
+      "n_missed_gt_lesions": 18,
+      "n_predicted_components": 3,
+      "n_predicted_components_all": 3,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 1,
+      "dice": 0.08406
+    },
+    {
+      "scan_id": "ID_18747540_ID_1eb1de9633",
+      "shape": [
+        512,
+        512,
+        34
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.0
+      ],
+      "voxel_ml": 0.0011920917313548785,
+      "affine_ok": true,
+      "n_gt_lesions": 5,
+      "n_detected_gt_lesions": 4,
+      "n_missed_gt_lesions": 1,
+      "n_predicted_components": 5,
+      "n_predicted_components_all": 5,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 1,
+      "dice": 0.881449
+    },
+    {
+      "scan_id": "ID_1879071b_ID_4b8e1377e7",
+      "shape": [
+        512,
+        512,
+        38
+      ],
+      "spacing_mm": [
+        0.4948999881744385,
+        0.4948999881744385,
+        5.0
+      ],
+      "voxel_ml": 0.0012246299914752967,
+      "affine_ok": true,
+      "n_gt_lesions": 33,
+      "n_detected_gt_lesions": 14,
+      "n_missed_gt_lesions": 19,
+      "n_predicted_components": 21,
+      "n_predicted_components_all": 23,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 5,
+      "dice": 0.409589
+    },
+    {
+      "scan_id": "ID_199b0a56_ID_09e623e993",
+      "shape": [
+        512,
+        512,
+        38
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        2.5
+      ],
+      "voxel_ml": 0.0005960458656774393,
+      "affine_ok": true,
+      "n_gt_lesions": 13,
+      "n_detected_gt_lesions": 6,
+      "n_missed_gt_lesions": 7,
+      "n_predicted_components": 12,
+      "n_predicted_components_all": 14,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 3,
+      "dice": 0.573385
+    },
+    {
+      "scan_id": "ID_19d26713_ID_9f54cdc920",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.153000354766846
+      ],
+      "voxel_ml": 0.0012285698229172624,
+      "affine_ok": true,
+      "n_gt_lesions": 1,
+      "n_detected_gt_lesions": 1,
+      "n_missed_gt_lesions": 0,
+      "n_predicted_components": 1,
+      "n_predicted_components_all": 1,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 0,
+      "dice": 0.615593
+    },
+    {
+      "scan_id": "ID_268b38fe_ID_d747ae3ffb",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.408203125,
+        0.408203125,
+        5.0
+      ],
+      "voxel_ml": 0.0008331489562988281,
+      "affine_ok": true,
+      "n_gt_lesions": 35,
+      "n_detected_gt_lesions": 6,
+      "n_missed_gt_lesions": 29,
+      "n_predicted_components": 14,
+      "n_predicted_components_all": 16,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 4,
+      "dice": 0.76587
+    },
+    {
+      "scan_id": "ID_2931ca43_ID_2a2b28e0ab",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.1024322509765625
+      ],
+      "voxel_ml": 0.0012165134592375239,
+      "affine_ok": true,
+      "n_gt_lesions": 2,
+      "n_detected_gt_lesions": 2,
+      "n_missed_gt_lesions": 0,
+      "n_predicted_components": 5,
+      "n_predicted_components_all": 5,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 3,
+      "dice": 0.103397
+    },
+    {
+      "scan_id": "ID_2e21c3f3_ID_bc8f99a0cc",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.043144226074219
+      ],
+      "voxel_ml": 0.0012023781063866348,
+      "affine_ok": true,
+      "n_gt_lesions": 1,
+      "n_detected_gt_lesions": 1,
+      "n_missed_gt_lesions": 0,
+      "n_predicted_components": 6,
+      "n_predicted_components_all": 6,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 3,
+      "dice": 0.403688
+    },
+    {
+      "scan_id": "ID_3343ddf2_ID_fddff2e9c1",
+      "shape": [
+        512,
+        512,
+        24
+      ],
+      "spacing_mm": [
+        0.58203125,
+        0.58203125,
+        6.1578369140625
+      ],
+      "voxel_ml": 0.002086031148210168,
+      "affine_ok": true,
+      "n_gt_lesions": 3,
+      "n_detected_gt_lesions": 1,
+      "n_missed_gt_lesions": 2,
+      "n_predicted_components": 3,
+      "n_predicted_components_all": 3,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 2,
+      "dice": 0.774747
+    },
+    {
+      "scan_id": "ID_39bdd84b_ID_a318f304e4",
+      "shape": [
+        512,
+        512,
+        30
+      ],
+      "spacing_mm": [
+        0.49486300349235535,
+        0.49486300349235535,
+        5.0
+      ],
+      "voxel_ml": 0.0012244469611273744,
+      "affine_ok": true,
+      "n_gt_lesions": 2,
+      "n_detected_gt_lesions": 2,
+      "n_missed_gt_lesions": 0,
+      "n_predicted_components": 2,
+      "n_predicted_components_all": 2,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 0,
+      "dice": 0.332447
+    },
+    {
+      "scan_id": "ID_39e94772_ID_f1a5ef6a24",
+      "shape": [
+        512,
+        512,
+        36
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        2.607372283935547
+      ],
+      "voxel_ml": 0.00062164538804869,
+      "affine_ok": true,
+      "n_gt_lesions": 4,
+      "n_detected_gt_lesions": 0,
+      "n_missed_gt_lesions": 4,
+      "n_predicted_components": 1,
+      "n_predicted_components_all": 1,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 1,
+      "dice": 0.0
+    },
+    {
+      "scan_id": "ID_3bda60be_ID_067209cc9a",
+      "shape": [
+        512,
+        512,
+        40
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        2.6069984436035156
+      ],
+      "voxel_ml": 0.0006215562576549577,
+      "affine_ok": true,
+      "n_gt_lesions": 15,
+      "n_detected_gt_lesions": 9,
+      "n_missed_gt_lesions": 6,
+      "n_predicted_components": 12,
+      "n_predicted_components_all": 14,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 2,
+      "dice": 0.691462
+    },
+    {
+      "scan_id": "ID_3be7cc35_ID_cf2643c5a8",
+      "shape": [
+        512,
+        512,
+        36
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        2.5509986877441406
+      ],
+      "voxel_ml": 0.0006082048884713871,
+      "affine_ok": true,
+      "n_gt_lesions": 30,
+      "n_detected_gt_lesions": 8,
+      "n_missed_gt_lesions": 22,
+      "n_predicted_components": 9,
+      "n_predicted_components_all": 10,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 1,
+      "dice": 0.384738
+    },
+    {
+      "scan_id": "ID_3dab46e7_ID_e837f87e46",
+      "shape": [
+        512,
+        512,
+        30
+      ],
+      "spacing_mm": [
+        0.46875,
+        0.46875,
+        5.1314697265625
+      ],
+      "voxel_ml": 0.0011275202035903932,
+      "affine_ok": true,
+      "n_gt_lesions": 7,
+      "n_detected_gt_lesions": 7,
+      "n_missed_gt_lesions": 0,
+      "n_predicted_components": 6,
+      "n_predicted_components_all": 8,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 2,
+      "dice": 0.896957
+    },
+    {
+      "scan_id": "ID_4681a956_ID_5b133aa2c0",
+      "shape": [
+        512,
+        512,
+        28
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.392677307128906
+      ],
+      "voxel_ml": 0.0012857132055386924,
+      "affine_ok": true,
+      "n_gt_lesions": 16,
+      "n_detected_gt_lesions": 8,
+      "n_missed_gt_lesions": 8,
+      "n_predicted_components": 14,
+      "n_predicted_components_all": 15,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 6,
+      "dice": 0.776826
+    },
+    {
+      "scan_id": "ID_46cd34ad_ID_3003623499",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.4947509765625,
+        0.4947509765625,
+        5.0
+      ],
+      "voxel_ml": 0.001223892644047737,
+      "affine_ok": true,
+      "n_gt_lesions": 3,
+      "n_detected_gt_lesions": 3,
+      "n_missed_gt_lesions": 0,
+      "n_predicted_components": 12,
+      "n_predicted_components_all": 12,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 9,
+      "dice": 0.728583
+    },
+    {
+      "scan_id": "ID_4a16396b_ID_1f3e0c2c5c",
+      "shape": [
+        512,
+        512,
+        30
+      ],
+      "spacing_mm": [
+        0.48828125,
+        0.48828125,
+        5.0
+      ],
+      "voxel_ml": 0.0011920928955078125,
+      "affine_ok": true,
+      "n_gt_lesions": 2,
+      "n_detected_gt_lesions": 2,
+      "n_missed_gt_lesions": 0,
+      "n_predicted_components": 7,
+      "n_predicted_components_all": 9,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 2,
+      "dice": 0.914095
+    },
+    {
+      "scan_id": "ID_4e227c9c_ID_d8607fa88e",
+      "shape": [
+        512,
+        512,
+        30
+      ],
+      "spacing_mm": [
+        0.431640625,
+        0.431640625,
+        5.16455078125
+      ],
+      "voxel_ml": 0.0009622261989861726,
+      "affine_ok": true,
+      "n_gt_lesions": 7,
+      "n_detected_gt_lesions": 6,
+      "n_missed_gt_lesions": 1,
+      "n_predicted_components": 10,
+      "n_predicted_components_all": 10,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 3,
+      "dice": 0.773054
+    },
+    {
+      "scan_id": "ID_5117f9bf_ID_14d96feecf",
+      "shape": [
+        512,
+        512,
+        36
+      ],
+      "spacing_mm": [
+        0.431640625,
+        0.431640625,
+        5.0
+      ],
+      "voxel_ml": 0.0009315681457519532,
+      "affine_ok": true,
+      "n_gt_lesions": 6,
+      "n_detected_gt_lesions": 1,
+      "n_missed_gt_lesions": 5,
+      "n_predicted_components": 7,
+      "n_predicted_components_all": 9,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 6,
+      "dice": 0.040586
+    },
+    {
+      "scan_id": "ID_55742eb7_ID_7d5ad548ca",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.48828125,
+        0.48828125,
+        5.0
+      ],
+      "voxel_ml": 0.0011920928955078125,
+      "affine_ok": true,
+      "n_gt_lesions": 14,
+      "n_detected_gt_lesions": 4,
+      "n_missed_gt_lesions": 10,
+      "n_predicted_components": 5,
+      "n_predicted_components_all": 6,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 1,
+      "dice": 0.089916
+    },
+    {
+      "scan_id": "ID_56faaf6f_ID_dd8f688dff",
+      "shape": [
+        512,
+        512,
+        48
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        0.5
+      ],
+      "voxel_ml": 0.00011920917313548784,
+      "affine_ok": true,
+      "n_gt_lesions": 37,
+      "n_detected_gt_lesions": 17,
+      "n_missed_gt_lesions": 20,
+      "n_predicted_components": 25,
+      "n_predicted_components_all": 42,
+      "n_predicted_components_overlapping_ignored_gt": 1,
+      "n_false_positive_components": 10,
+      "dice": 0.462425
+    },
+    {
+      "scan_id": "ID_58d2ebfa_ID_76487f508f",
+      "shape": [
+        512,
+        512,
+        38
+      ],
+      "spacing_mm": [
+        0.462890625,
+        0.462890625,
+        5.0
+      ],
+      "voxel_ml": 0.0010713386535644532,
+      "affine_ok": true,
+      "n_gt_lesions": 1,
+      "n_detected_gt_lesions": 1,
+      "n_missed_gt_lesions": 0,
+      "n_predicted_components": 3,
+      "n_predicted_components_all": 3,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 2,
+      "dice": 0.876135
+    },
+    {
+      "scan_id": "ID_5910d129_ID_094eb98167",
+      "shape": [
+        512,
+        512,
+        34
+      ],
+      "spacing_mm": [
+        0.4948999881744385,
+        0.4948999881744385,
+        5.0
+      ],
+      "voxel_ml": 0.0012246299914752967,
+      "affine_ok": true,
+      "n_gt_lesions": 23,
+      "n_detected_gt_lesions": 10,
+      "n_missed_gt_lesions": 13,
+      "n_predicted_components": 18,
+      "n_predicted_components_all": 18,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 6,
+      "dice": 0.595887
+    },
+    {
+      "scan_id": "ID_5adb32dc_ID_35dd6d3d56",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.610999584197998
+      ],
+      "voxel_ml": 0.0013377652417916187,
+      "affine_ok": true,
+      "n_gt_lesions": 3,
+      "n_detected_gt_lesions": 3,
+      "n_missed_gt_lesions": 0,
+      "n_predicted_components": 6,
+      "n_predicted_components_all": 6,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 2,
+      "dice": 0.797649
+    },
+    {
+      "scan_id": "ID_5ca2154a_ID_d4984e0dcc",
+      "shape": [
+        512,
+        512,
+        40
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        2.696338653564453
+      ],
+      "voxel_ml": 0.0006428566027693462,
+      "affine_ok": true,
+      "n_gt_lesions": 1,
+      "n_detected_gt_lesions": 1,
+      "n_missed_gt_lesions": 0,
+      "n_predicted_components": 1,
+      "n_predicted_components_all": 1,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 0,
+      "dice": 0.703871
+    },
+    {
+      "scan_id": "ID_63862d24_ID_24f0f2ff02",
+      "shape": [
+        512,
+        512,
+        60
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        2.5830001831054688
+      ],
+      "voxel_ml": 0.0006158346320736332,
+      "affine_ok": true,
+      "n_gt_lesions": 2,
+      "n_detected_gt_lesions": 1,
+      "n_missed_gt_lesions": 1,
+      "n_predicted_components": 1,
+      "n_predicted_components_all": 1,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 0,
+      "dice": 0.06862
+    },
+    {
+      "scan_id": "ID_66a9a60e_ID_3a4f389a07",
+      "shape": [
+        512,
+        512,
+        46
+      ],
+      "spacing_mm": [
+        0.4947509765625,
+        0.4947509765625,
+        5.0
+      ],
+      "voxel_ml": 0.001223892644047737,
+      "affine_ok": true,
+      "n_gt_lesions": 28,
+      "n_detected_gt_lesions": 5,
+      "n_missed_gt_lesions": 23,
+      "n_predicted_components": 21,
+      "n_predicted_components_all": 22,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 4,
+      "dice": 0.444795
+    },
+    {
+      "scan_id": "ID_693f2d48_ID_06a88c0e8b",
+      "shape": [
+        512,
+        512,
+        28
+      ],
+      "spacing_mm": [
+        0.533203125,
+        0.533203125,
+        6.291168212890625
+      ],
+      "voxel_ml": 0.0017886141805211083,
+      "affine_ok": true,
+      "n_gt_lesions": 4,
+      "n_detected_gt_lesions": 2,
+      "n_missed_gt_lesions": 2,
+      "n_predicted_components": 4,
+      "n_predicted_components_all": 4,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 1,
+      "dice": 0.863738
+    },
+    {
+      "scan_id": "ID_6bb6dd02_ID_dd6370b417",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.112003326416016
+      ],
+      "voxel_ml": 0.0012187953792158332,
+      "affine_ok": true,
+      "n_gt_lesions": 4,
+      "n_detected_gt_lesions": 4,
+      "n_missed_gt_lesions": 0,
+      "n_predicted_components": 5,
+      "n_predicted_components_all": 7,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 2,
+      "dice": 0.699546
+    },
+    {
+      "scan_id": "ID_6c70bf18_ID_3915fd7d41",
+      "shape": [
+        512,
+        512,
+        30
+      ],
+      "spacing_mm": [
+        0.423828125,
+        0.423828125,
+        5.0
+      ],
+      "voxel_ml": 0.0008981513977050781,
+      "affine_ok": true,
+      "n_gt_lesions": 5,
+      "n_detected_gt_lesions": 2,
+      "n_missed_gt_lesions": 3,
+      "n_predicted_components": 12,
+      "n_predicted_components_all": 14,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 10,
+      "dice": 0.722109
+    },
+    {
+      "scan_id": "ID_6c85adda_ID_86bc0ab248",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.070000648498535
+      ],
+      "voxel_ml": 0.001208781170207795,
+      "affine_ok": true,
+      "n_gt_lesions": 7,
+      "n_detected_gt_lesions": 2,
+      "n_missed_gt_lesions": 5,
+      "n_predicted_components": 1,
+      "n_predicted_components_all": 2,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 0,
+      "dice": 0.079861
+    },
+    {
+      "scan_id": "ID_75448f16_ID_780b14c9d7",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.288000106811523
+      ],
+      "voxel_ml": 0.0012607562405467462,
+      "affine_ok": true,
+      "n_gt_lesions": 27,
+      "n_detected_gt_lesions": 10,
+      "n_missed_gt_lesions": 17,
+      "n_predicted_components": 20,
+      "n_predicted_components_all": 23,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 0,
+      "dice": 0.432422
+    },
+    {
+      "scan_id": "ID_77cd921b_ID_e0d0a5f299",
+      "shape": [
+        512,
+        512,
+        30
+      ],
+      "spacing_mm": [
+        0.48828125,
+        0.48828125,
+        5.392578125
+      ],
+      "voxel_ml": 0.001285690814256668,
+      "affine_ok": true,
+      "n_gt_lesions": 15,
+      "n_detected_gt_lesions": 2,
+      "n_missed_gt_lesions": 13,
+      "n_predicted_components": 9,
+      "n_predicted_components_all": 9,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 6,
+      "dice": 0.71225
+    },
+    {
+      "scan_id": "ID_7860208e_ID_f68c193b69",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.48828125,
+        0.48828125,
+        5.373893737792969
+      ],
+      "voxel_ml": 0.0012812361092073843,
+      "affine_ok": true,
+      "n_gt_lesions": 1,
+      "n_detected_gt_lesions": 1,
+      "n_missed_gt_lesions": 0,
+      "n_predicted_components": 4,
+      "n_predicted_components_all": 4,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 2,
+      "dice": 0.766607
+    },
+    {
+      "scan_id": "ID_790acb3f_ID_c294f81468",
+      "shape": [
+        512,
+        512,
+        34
+      ],
+      "spacing_mm": [
+        0.537109375,
+        0.537109375,
+        5.30419921875
+      ],
+      "voxel_ml": 0.0015301897656172514,
+      "affine_ok": true,
+      "n_gt_lesions": 27,
+      "n_detected_gt_lesions": 12,
+      "n_missed_gt_lesions": 15,
+      "n_predicted_components": 26,
+      "n_predicted_components_all": 28,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 11,
+      "dice": 0.462448
+    },
+    {
+      "scan_id": "ID_7d5594ff_ID_cb535d3e8b",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.392673492431641
+      ],
+      "voxel_ml": 0.0012857122960448788,
+      "affine_ok": true,
+      "n_gt_lesions": 18,
+      "n_detected_gt_lesions": 5,
+      "n_missed_gt_lesions": 13,
+      "n_predicted_components": 9,
+      "n_predicted_components_all": 9,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 3,
+      "dice": 0.32029
+    },
+    {
+      "scan_id": "ID_7db5845a_ID_0c7cd6982b",
+      "shape": [
+        512,
+        512,
+        36
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        2.6869964599609375
+      ],
+      "voxel_ml": 0.0006406292524198527,
+      "affine_ok": true,
+      "n_gt_lesions": 6,
+      "n_detected_gt_lesions": 5,
+      "n_missed_gt_lesions": 1,
+      "n_predicted_components": 9,
+      "n_predicted_components_all": 9,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 1,
+      "dice": 0.175372
+    },
+    {
+      "scan_id": "ID_7f065b1e_ID_4c02f6eaaf",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.048999786376953
+      ],
+      "voxel_ml": 0.0012037741793905028,
+      "affine_ok": true,
+      "n_gt_lesions": 8,
+      "n_detected_gt_lesions": 3,
+      "n_missed_gt_lesions": 5,
+      "n_predicted_components": 9,
+      "n_predicted_components_all": 11,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 0,
+      "dice": 0.181368
+    },
+    {
+      "scan_id": "ID_80b8d734_ID_f599f2d14b",
+      "shape": [
+        512,
+        512,
+        34
+      ],
+      "spacing_mm": [
+        0.49486300349235535,
+        0.49486300349235535,
+        5.0
+      ],
+      "voxel_ml": 0.0012244469611273744,
+      "affine_ok": true,
+      "n_gt_lesions": 8,
+      "n_detected_gt_lesions": 2,
+      "n_missed_gt_lesions": 6,
+      "n_predicted_components": 7,
+      "n_predicted_components_all": 8,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 6,
+      "dice": 0.109205
+    },
+    {
+      "scan_id": "ID_811a274b_ID_fa1c9402fb",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.48828125,
+        0.48828125,
+        5.0
+      ],
+      "voxel_ml": 0.0011920928955078125,
+      "affine_ok": true,
+      "n_gt_lesions": 5,
+      "n_detected_gt_lesions": 3,
+      "n_missed_gt_lesions": 2,
+      "n_predicted_components": 7,
+      "n_predicted_components_all": 9,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 4,
+      "dice": 0.895368
+    },
+    {
+      "scan_id": "ID_82cfc6a8_ID_da93401499",
+      "shape": [
+        512,
+        512,
+        40
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        2.546999931335449
+      ],
+      "voxel_ml": 0.0006072515115812864,
+      "affine_ok": true,
+      "n_gt_lesions": 1,
+      "n_detected_gt_lesions": 0,
+      "n_missed_gt_lesions": 1,
+      "n_predicted_components": 0,
+      "n_predicted_components_all": 0,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 0,
+      "dice": 0.0
+    },
+    {
+      "scan_id": "ID_83a07ec6_ID_ef148a90ed",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.392673492431641
+      ],
+      "voxel_ml": 0.0012857122960448788,
+      "affine_ok": true,
+      "n_gt_lesions": 33,
+      "n_detected_gt_lesions": 8,
+      "n_missed_gt_lesions": 25,
+      "n_predicted_components": 26,
+      "n_predicted_components_all": 29,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 3,
+      "dice": 0.723119
+    },
+    {
+      "scan_id": "ID_85f42dd5_ID_a0ef1a9eaf",
+      "shape": [
+        512,
+        512,
+        36
+      ],
+      "spacing_mm": [
+        0.49486300349235535,
+        0.49486300349235535,
+        5.0
+      ],
+      "voxel_ml": 0.0012244469611273744,
+      "affine_ok": true,
+      "n_gt_lesions": 4,
+      "n_detected_gt_lesions": 2,
+      "n_missed_gt_lesions": 2,
+      "n_predicted_components": 3,
+      "n_predicted_components_all": 3,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 1,
+      "dice": 0.18264
+    },
+    {
+      "scan_id": "ID_87e60d98_ID_0c2d2758ae",
+      "shape": [
+        512,
+        512,
+        28
+      ],
+      "spacing_mm": [
+        0.625,
+        0.625,
+        6.0
+      ],
+      "voxel_ml": 0.00234375,
+      "affine_ok": true,
+      "n_gt_lesions": 1,
+      "n_detected_gt_lesions": 1,
+      "n_missed_gt_lesions": 0,
+      "n_predicted_components": 2,
+      "n_predicted_components_all": 2,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 1,
+      "dice": 0.50024
+    },
+    {
+      "scan_id": "ID_8e8df8c0_ID_857231e0c6",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.392673015594482
+      ],
+      "voxel_ml": 0.001285712182358152,
+      "affine_ok": true,
+      "n_gt_lesions": 5,
+      "n_detected_gt_lesions": 2,
+      "n_missed_gt_lesions": 3,
+      "n_predicted_components": 15,
+      "n_predicted_components_all": 15,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 11,
+      "dice": 0.132123
+    },
+    {
+      "scan_id": "ID_90b88b8b_ID_8d39c61ccd",
+      "shape": [
+        512,
+        512,
+        30
+      ],
+      "spacing_mm": [
+        0.42578125,
+        0.42578125,
+        5.0
+      ],
+      "voxel_ml": 0.0009064483642578125,
+      "affine_ok": true,
+      "n_gt_lesions": 2,
+      "n_detected_gt_lesions": 1,
+      "n_missed_gt_lesions": 1,
+      "n_predicted_components": 8,
+      "n_predicted_components_all": 9,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 7,
+      "dice": 0.332934
+    },
+    {
+      "scan_id": "ID_92ef7cc4_ID_b0c4006e93",
+      "shape": [
+        512,
+        512,
+        36
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.392673492431641
+      ],
+      "voxel_ml": 0.0012857122960448788,
+      "affine_ok": true,
+      "n_gt_lesions": 15,
+      "n_detected_gt_lesions": 5,
+      "n_missed_gt_lesions": 10,
+      "n_predicted_components": 13,
+      "n_predicted_components_all": 14,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 4,
+      "dice": 0.326341
+    },
+    {
+      "scan_id": "ID_96cd5341_ID_41b80bd3ec",
+      "shape": [
+        512,
+        512,
+        28
+      ],
+      "spacing_mm": [
+        0.48828125,
+        0.48828125,
+        6.44873046875
+      ],
+      "voxel_ml": 0.001537497155368328,
+      "affine_ok": true,
+      "n_gt_lesions": 28,
+      "n_detected_gt_lesions": 18,
+      "n_missed_gt_lesions": 10,
+      "n_predicted_components": 45,
+      "n_predicted_components_all": 47,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 13,
+      "dice": 0.525199
+    },
+    {
+      "scan_id": "ID_981d95a4_ID_ec08553ddc",
+      "shape": [
+        512,
+        512,
+        36
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.0
+      ],
+      "voxel_ml": 0.0011920917313548785,
+      "affine_ok": true,
+      "n_gt_lesions": 10,
+      "n_detected_gt_lesions": 5,
+      "n_missed_gt_lesions": 5,
+      "n_predicted_components": 5,
+      "n_predicted_components_all": 6,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 1,
+      "dice": 0.912176
+    },
+    {
+      "scan_id": "ID_997f19cf_ID_8fc04eb1f5",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.392673492431641
+      ],
+      "voxel_ml": 0.0012857122960448788,
+      "affine_ok": true,
+      "n_gt_lesions": 8,
+      "n_detected_gt_lesions": 3,
+      "n_missed_gt_lesions": 5,
+      "n_predicted_components": 6,
+      "n_predicted_components_all": 6,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 1,
+      "dice": 0.499238
+    },
+    {
+      "scan_id": "ID_9a8ad2df_ID_0ec627c99a",
+      "shape": [
+        512,
+        512,
+        40
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        2.6139984130859375
+      ],
+      "voxel_ml": 0.0006232251788029039,
+      "affine_ok": true,
+      "n_gt_lesions": 2,
+      "n_detected_gt_lesions": 2,
+      "n_missed_gt_lesions": 0,
+      "n_predicted_components": 4,
+      "n_predicted_components_all": 7,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 0,
+      "dice": 0.637951
+    },
+    {
+      "scan_id": "ID_9dce269b_ID_4191982e02",
+      "shape": [
+        512,
+        512,
+        44
+      ],
+      "spacing_mm": [
+        0.4947509765625,
+        0.4947509765625,
+        5.0
+      ],
+      "voxel_ml": 0.001223892644047737,
+      "affine_ok": true,
+      "n_gt_lesions": 21,
+      "n_detected_gt_lesions": 10,
+      "n_missed_gt_lesions": 11,
+      "n_predicted_components": 24,
+      "n_predicted_components_all": 26,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 8,
+      "dice": 0.492172
+    },
+    {
+      "scan_id": "ID_9e0eaeeb_ID_be5b5b11eb",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.48828125,
+        0.48828125,
+        5.5168304443359375
+      ],
+      "voxel_ml": 0.001315314875682816,
+      "affine_ok": true,
+      "n_gt_lesions": 2,
+      "n_detected_gt_lesions": 1,
+      "n_missed_gt_lesions": 1,
+      "n_predicted_components": 2,
+      "n_predicted_components_all": 2,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 0,
+      "dice": 0.063376
+    },
+    {
+      "scan_id": "ID_9ed18606_ID_8cfe740d83",
+      "shape": [
+        512,
+        512,
+        28
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.563000202178955
+      ],
+      "voxel_ml": 0.0013263213085086098,
+      "affine_ok": true,
+      "n_gt_lesions": 4,
+      "n_detected_gt_lesions": 1,
+      "n_missed_gt_lesions": 3,
+      "n_predicted_components": 8,
+      "n_predicted_components_all": 11,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 5,
+      "dice": 0.807774
+    },
+    {
+      "scan_id": "ID_a40e10b0_ID_18c55dad14",
+      "shape": [
+        512,
+        512,
+        30
+      ],
+      "spacing_mm": [
+        0.48828125,
+        0.48828125,
+        5.2724609375
+      ],
+      "voxel_ml": 0.0012570526450872421,
+      "affine_ok": true,
+      "n_gt_lesions": 24,
+      "n_detected_gt_lesions": 10,
+      "n_missed_gt_lesions": 14,
+      "n_predicted_components": 22,
+      "n_predicted_components_all": 22,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 7,
+      "dice": 0.348111
+    },
+    {
+      "scan_id": "ID_a429fd9a_ID_2eabc43f3d",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.48828125,
+        0.48828125,
+        5.2147216796875
+      ],
+      "voxel_ml": 0.001243286533281207,
+      "affine_ok": true,
+      "n_gt_lesions": 1,
+      "n_detected_gt_lesions": 0,
+      "n_missed_gt_lesions": 1,
+      "n_predicted_components": 1,
+      "n_predicted_components_all": 1,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 1,
+      "dice": 0.0
+    },
+    {
+      "scan_id": "ID_a72de500_ID_87b2b4fc60",
+      "shape": [
+        512,
+        512,
+        30
+      ],
+      "spacing_mm": [
+        0.48828125,
+        0.48828125,
+        5.20147705078125
+      ],
+      "voxel_ml": 0.0012401287676766515,
+      "affine_ok": true,
+      "n_gt_lesions": 2,
+      "n_detected_gt_lesions": 0,
+      "n_missed_gt_lesions": 2,
+      "n_predicted_components": 0,
+      "n_predicted_components_all": 0,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 0,
+      "dice": 0.0
+    },
+    {
+      "scan_id": "ID_a768755c_ID_3541b002ac",
+      "shape": [
+        512,
+        512,
+        36
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.0
+      ],
+      "voxel_ml": 0.0011920917313548785,
+      "affine_ok": true,
+      "n_gt_lesions": 6,
+      "n_detected_gt_lesions": 3,
+      "n_missed_gt_lesions": 3,
+      "n_predicted_components": 7,
+      "n_predicted_components_all": 7,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 4,
+      "dice": 0.425522
+    },
+    {
+      "scan_id": "ID_ab1ba874_ID_0c1c9bf0ae",
+      "shape": [
+        512,
+        512,
+        33
+      ],
+      "spacing_mm": [
+        0.48828125,
+        0.48828125,
+        5.0
+      ],
+      "voxel_ml": 0.0011920928955078125,
+      "affine_ok": true,
+      "n_gt_lesions": 6,
+      "n_detected_gt_lesions": 4,
+      "n_missed_gt_lesions": 2,
+      "n_predicted_components": 15,
+      "n_predicted_components_all": 16,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 6,
+      "dice": 0.516716
+    },
+    {
+      "scan_id": "ID_acaa9bd1_ID_02fe96388e",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.451999664306641
+      ],
+      "voxel_ml": 0.001299856743833904,
+      "affine_ok": true,
+      "n_gt_lesions": 2,
+      "n_detected_gt_lesions": 1,
+      "n_missed_gt_lesions": 1,
+      "n_predicted_components": 1,
+      "n_predicted_components_all": 1,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 0,
+      "dice": 0.475452
+    },
+    {
+      "scan_id": "ID_b14c7e8b_ID_fe3a6804e3",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.3984380066394806,
+        0.3984380066394806,
+        5.142000198364258
+      ],
+      "voxel_ml": 0.0008163071611742518,
+      "affine_ok": true,
+      "n_gt_lesions": 1,
+      "n_detected_gt_lesions": 1,
+      "n_missed_gt_lesions": 0,
+      "n_predicted_components": 2,
+      "n_predicted_components_all": 2,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 1,
+      "dice": 0.925895
+    },
+    {
+      "scan_id": "ID_b1d5d5e8_ID_4cfa36b63f",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.4947509765625,
+        0.4947509765625,
+        5.0
+      ],
+      "voxel_ml": 0.001223892644047737,
+      "affine_ok": true,
+      "n_gt_lesions": 7,
+      "n_detected_gt_lesions": 1,
+      "n_missed_gt_lesions": 6,
+      "n_predicted_components": 4,
+      "n_predicted_components_all": 5,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 3,
+      "dice": 0.909049
+    },
+    {
+      "scan_id": "ID_b367130b_ID_debc60a9ba",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.0
+      ],
+      "voxel_ml": 0.0011920917313548785,
+      "affine_ok": true,
+      "n_gt_lesions": 13,
+      "n_detected_gt_lesions": 8,
+      "n_missed_gt_lesions": 5,
+      "n_predicted_components": 18,
+      "n_predicted_components_all": 23,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 7,
+      "dice": 0.463873
+    },
+    {
+      "scan_id": "ID_b80aec97_ID_2aa91505e6",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.0
+      ],
+      "voxel_ml": 0.0011920917313548785,
+      "affine_ok": true,
+      "n_gt_lesions": 21,
+      "n_detected_gt_lesions": 6,
+      "n_missed_gt_lesions": 15,
+      "n_predicted_components": 13,
+      "n_predicted_components_all": 14,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 6,
+      "dice": 0.665481
+    },
+    {
+      "scan_id": "ID_b92014da_ID_a9310805a0",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.472999572753906
+      ],
+      "voxel_ml": 0.0013048635072777429,
+      "affine_ok": true,
+      "n_gt_lesions": 1,
+      "n_detected_gt_lesions": 1,
+      "n_missed_gt_lesions": 0,
+      "n_predicted_components": 2,
+      "n_predicted_components_all": 2,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 1,
+      "dice": 0.795676
+    },
+    {
+      "scan_id": "ID_b972b07f_ID_b5ace7f563",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.215000152587891
+      ],
+      "voxel_ml": 0.0012433517121828907,
+      "affine_ok": true,
+      "n_gt_lesions": 25,
+      "n_detected_gt_lesions": 6,
+      "n_missed_gt_lesions": 19,
+      "n_predicted_components": 7,
+      "n_predicted_components_all": 9,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 1,
+      "dice": 0.570214
+    },
+    {
+      "scan_id": "ID_c488fbef_ID_ae4af6dd21",
+      "shape": [
+        512,
+        512,
+        36
+      ],
+      "spacing_mm": [
+        0.443359375,
+        0.443359375,
+        5.0
+      ],
+      "voxel_ml": 0.000982837677001953,
+      "affine_ok": true,
+      "n_gt_lesions": 25,
+      "n_detected_gt_lesions": 10,
+      "n_missed_gt_lesions": 15,
+      "n_predicted_components": 16,
+      "n_predicted_components_all": 18,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 8,
+      "dice": 0.14469
+    },
+    {
+      "scan_id": "ID_c5479170_ID_6cc8f5463a",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.0
+      ],
+      "voxel_ml": 0.0011920917313548785,
+      "affine_ok": true,
+      "n_gt_lesions": 2,
+      "n_detected_gt_lesions": 1,
+      "n_missed_gt_lesions": 1,
+      "n_predicted_components": 3,
+      "n_predicted_components_all": 3,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 1,
+      "dice": 0.767728
+    },
+    {
+      "scan_id": "ID_c91d516c_ID_2d2f3d2953",
+      "shape": [
+        512,
+        512,
+        28
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.562999725341797
+      ],
+      "voxel_ml": 0.0013263211948218831,
+      "affine_ok": true,
+      "n_gt_lesions": 4,
+      "n_detected_gt_lesions": 3,
+      "n_missed_gt_lesions": 1,
+      "n_predicted_components": 4,
+      "n_predicted_components_all": 4,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 1,
+      "dice": 0.910116
+    },
+    {
+      "scan_id": "ID_c9d6fdc6_ID_7f09be285d",
+      "shape": [
+        512,
+        512,
+        38
+      ],
+      "spacing_mm": [
+        0.49486300349235535,
+        0.49486300349235535,
+        5.0
+      ],
+      "voxel_ml": 0.0012244469611273744,
+      "affine_ok": true,
+      "n_gt_lesions": 5,
+      "n_detected_gt_lesions": 5,
+      "n_missed_gt_lesions": 0,
+      "n_predicted_components": 8,
+      "n_predicted_components_all": 9,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 2,
+      "dice": 0.884319
+    },
+    {
+      "scan_id": "ID_cdaa21cb_ID_a5f7ae30f1",
+      "shape": [
+        512,
+        512,
+        36
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.0
+      ],
+      "voxel_ml": 0.0011920917313548785,
+      "affine_ok": true,
+      "n_gt_lesions": 2,
+      "n_detected_gt_lesions": 2,
+      "n_missed_gt_lesions": 0,
+      "n_predicted_components": 3,
+      "n_predicted_components_all": 4,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 1,
+      "dice": 0.676485
+    },
+    {
+      "scan_id": "ID_cf8f428f_ID_61ec5a3e22",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.48828125,
+        0.48828125,
+        5.431884765625
+      ],
+      "voxel_ml": 0.0012950622476637363,
+      "affine_ok": true,
+      "n_gt_lesions": 2,
+      "n_detected_gt_lesions": 2,
+      "n_missed_gt_lesions": 0,
+      "n_predicted_components": 6,
+      "n_predicted_components_all": 6,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 4,
+      "dice": 0.855073
+    },
+    {
+      "scan_id": "ID_d02f2ee1_ID_a732858fcd",
+      "shape": [
+        512,
+        512,
+        30
+      ],
+      "spacing_mm": [
+        0.48828125,
+        0.48828125,
+        5.431884765625
+      ],
+      "voxel_ml": 0.0012950622476637363,
+      "affine_ok": true,
+      "n_gt_lesions": 2,
+      "n_detected_gt_lesions": 1,
+      "n_missed_gt_lesions": 1,
+      "n_predicted_components": 1,
+      "n_predicted_components_all": 1,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 0,
+      "dice": 0.592514
+    },
+    {
+      "scan_id": "ID_d29d246b_ID_6121b401e7",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.4947509765625,
+        0.4947509765625,
+        5.0
+      ],
+      "voxel_ml": 0.001223892644047737,
+      "affine_ok": true,
+      "n_gt_lesions": 9,
+      "n_detected_gt_lesions": 5,
+      "n_missed_gt_lesions": 4,
+      "n_predicted_components": 20,
+      "n_predicted_components_all": 21,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 9,
+      "dice": 0.4416
+    },
+    {
+      "scan_id": "ID_d2deede6_ID_799247e354",
+      "shape": [
+        512,
+        512,
+        35
+      ],
+      "spacing_mm": [
+        0.513671875,
+        0.513671875,
+        5.0
+      ],
+      "voxel_ml": 0.0013192939758300782,
+      "affine_ok": true,
+      "n_gt_lesions": 3,
+      "n_detected_gt_lesions": 1,
+      "n_missed_gt_lesions": 2,
+      "n_predicted_components": 8,
+      "n_predicted_components_all": 9,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 7,
+      "dice": 0.06488
+    },
+    {
+      "scan_id": "ID_d8e67d7d_ID_c182bd8176",
+      "shape": [
+        512,
+        512,
+        36
+      ],
+      "spacing_mm": [
+        0.48828125,
+        0.48828125,
+        5.0
+      ],
+      "voxel_ml": 0.0011920928955078125,
+      "affine_ok": true,
+      "n_gt_lesions": 1,
+      "n_detected_gt_lesions": 0,
+      "n_missed_gt_lesions": 1,
+      "n_predicted_components": 7,
+      "n_predicted_components_all": 7,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 7,
+      "dice": 0.0
+    },
+    {
+      "scan_id": "ID_d9675573_ID_02237f7694",
+      "shape": [
+        512,
+        512,
+        40
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        2.571000099182129
+      ],
+      "voxel_ml": 0.0006129735919095177,
+      "affine_ok": true,
+      "n_gt_lesions": 2,
+      "n_detected_gt_lesions": 1,
+      "n_missed_gt_lesions": 1,
+      "n_predicted_components": 3,
+      "n_predicted_components_all": 3,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 1,
+      "dice": 0.688731
+    },
+    {
+      "scan_id": "ID_dd3d7720_ID_6a88b9c0eb",
+      "shape": [
+        512,
+        512,
+        30
+      ],
+      "spacing_mm": [
+        0.48828125,
+        0.48828125,
+        5.2880859375
+      ],
+      "voxel_ml": 0.001260777935385704,
+      "affine_ok": true,
+      "n_gt_lesions": 4,
+      "n_detected_gt_lesions": 3,
+      "n_missed_gt_lesions": 1,
+      "n_predicted_components": 8,
+      "n_predicted_components_all": 8,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 5,
+      "dice": 0.455206
+    },
+    {
+      "scan_id": "ID_df3f0a7d_ID_fbcdf807a8",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        5.094000339508057
+      ],
+      "voxel_ml": 0.0012145031368492995,
+      "affine_ok": true,
+      "n_gt_lesions": 22,
+      "n_detected_gt_lesions": 11,
+      "n_missed_gt_lesions": 11,
+      "n_predicted_components": 23,
+      "n_predicted_components_all": 24,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 4,
+      "dice": 0.747507
+    },
+    {
+      "scan_id": "ID_df935041_ID_32b8592d2c",
+      "shape": [
+        512,
+        512,
+        40
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        2.7939987182617188
+      ],
+      "voxel_ml": 0.0006661405538911847,
+      "affine_ok": true,
+      "n_gt_lesions": 1,
+      "n_detected_gt_lesions": 0,
+      "n_missed_gt_lesions": 1,
+      "n_predicted_components": 0,
+      "n_predicted_components_all": 0,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 0,
+      "dice": 0.0
+    },
+    {
+      "scan_id": "ID_e566ef9b_ID_439ce9720b",
+      "shape": [
+        512,
+        512,
+        32
+      ],
+      "spacing_mm": [
+        0.486328125,
+        0.486328125,
+        5.516845703125
+      ],
+      "voxel_ml": 0.0013048170106485487,
+      "affine_ok": true,
+      "n_gt_lesions": 3,
+      "n_detected_gt_lesions": 3,
+      "n_missed_gt_lesions": 0,
+      "n_predicted_components": 5,
+      "n_predicted_components_all": 6,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 2,
+      "dice": 0.73067
+    },
+    {
+      "scan_id": "ID_ea687366_ID_452c5f1f8c",
+      "shape": [
+        512,
+        512,
+        38
+      ],
+      "spacing_mm": [
+        0.4947509765625,
+        0.4947509765625,
+        5.0
+      ],
+      "voxel_ml": 0.001223892644047737,
+      "affine_ok": true,
+      "n_gt_lesions": 18,
+      "n_detected_gt_lesions": 3,
+      "n_missed_gt_lesions": 15,
+      "n_predicted_components": 14,
+      "n_predicted_components_all": 14,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 5,
+      "dice": 0.716141
+    },
+    {
+      "scan_id": "ID_eac5718d_ID_5a2b7690df",
+      "shape": [
+        512,
+        512,
+        39
+      ],
+      "spacing_mm": [
+        0.48828125,
+        0.48828125,
+        5.0
+      ],
+      "voxel_ml": 0.0011920928955078125,
+      "affine_ok": true,
+      "n_gt_lesions": 10,
+      "n_detected_gt_lesions": 5,
+      "n_missed_gt_lesions": 5,
+      "n_predicted_components": 7,
+      "n_predicted_components_all": 7,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 2,
+      "dice": 0.70189
+    },
+    {
+      "scan_id": "ID_eb093f57_ID_0e2b33b4c9",
+      "shape": [
+        512,
+        512,
+        38
+      ],
+      "spacing_mm": [
+        0.4947509765625,
+        0.4947509765625,
+        5.0
+      ],
+      "voxel_ml": 0.001223892644047737,
+      "affine_ok": true,
+      "n_gt_lesions": 3,
+      "n_detected_gt_lesions": 3,
+      "n_missed_gt_lesions": 0,
+      "n_predicted_components": 17,
+      "n_predicted_components_all": 18,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 15,
+      "dice": 0.87436
+    },
+    {
+      "scan_id": "ID_f1a342da_ID_13d6f969d2",
+      "shape": [
+        512,
+        512,
+        34
+      ],
+      "spacing_mm": [
+        0.466796875,
+        0.466796875,
+        5.0
+      ],
+      "voxel_ml": 0.0010894966125488282,
+      "affine_ok": true,
+      "n_gt_lesions": 16,
+      "n_detected_gt_lesions": 0,
+      "n_missed_gt_lesions": 16,
+      "n_predicted_components": 0,
+      "n_predicted_components_all": 0,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 0,
+      "dice": 0.0
+    },
+    {
+      "scan_id": "ID_f335b6db_ID_d180629430",
+      "shape": [
+        512,
+        512,
+        36
+      ],
+      "spacing_mm": [
+        0.4882810115814209,
+        0.4882810115814209,
+        2.6959991455078125
+      ],
+      "voxel_ml": 0.0006427756578199362,
+      "affine_ok": true,
+      "n_gt_lesions": 1,
+      "n_detected_gt_lesions": 0,
+      "n_missed_gt_lesions": 1,
+      "n_predicted_components": 0,
+      "n_predicted_components_all": 0,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 0,
+      "dice": 0.0
+    },
+    {
+      "scan_id": "ID_faa3c13d_ID_c31106b8dc",
+      "shape": [
+        512,
+        512,
+        29
+      ],
+      "spacing_mm": [
+        0.404296875,
+        0.404296875,
+        5.0
+      ],
+      "voxel_ml": 0.0008172798156738281,
+      "affine_ok": true,
+      "n_gt_lesions": 4,
+      "n_detected_gt_lesions": 1,
+      "n_missed_gt_lesions": 3,
+      "n_predicted_components": 5,
+      "n_predicted_components_all": 5,
+      "n_predicted_components_overlapping_ignored_gt": 0,
+      "n_false_positive_components": 3,
+      "dice": 0.691545
+    }
+  ],
+  "validation": {
+    "official_csv": "C:\\aymen\\master 2\\imed\\Mini-projet M2 \u2013 Petites h\u00e9morragies\\ednhemo\\research\\results\\resultats_socle_scanners.csv",
+    "ok": true,
+    "totals_ours": {
+      "nb_lesions": 864,
+      "nb_detectees": 362,
+      "nb_fausses_alarmes": 329
+    },
+    "totals_official": {
+      "nb_lesions": 864,
+      "nb_detectees": 362,
+      "nb_fausses_alarmes": 329
+    },
+    "n_scan_mismatches": 0,
+    "scan_mismatches": []
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "note": "False-positive focused comparison. Official metrics remain in ednhemo/research/results (evaluation_commune.py).",
+  "configs": {
+    "socle": {
+      "n_scans": 96,
+      "n_ground_truth_lesions": 864,
+      "n_detected_ground_truth_lesions": 362,
+      "lesion_sensitivity": 0.418981,
+      "n_false_positive_components": 329,
+      "false_positives_per_scan": 3.427083,
+      "mean_false_positive_volume_ml": 0.300296,
+      "false_positives_by_size_class": {
+        "< 0,1 mL": 186,
+        "0,1 \u00e0 1 mL": 119,
+        "1 \u00e0 5 mL": 24,
+        "> 5 mL": 0
+      },
+      "validation_ok": true
+    },
+    "variante": {
+      "n_scans": 96,
+      "n_ground_truth_lesions": 864,
+      "n_detected_ground_truth_lesions": 381,
+      "lesion_sensitivity": 0.440972,
+      "n_false_positive_components": 363,
+      "false_positives_per_scan": 3.78125,
+      "mean_false_positive_volume_ml": 0.273329,
+      "false_positives_by_size_class": {
+        "< 0,1 mL": 204,
+        "0,1 \u00e0 1 mL": 134,
+        "1 \u00e0 5 mL": 24,
+        "> 5 mL": 1
+      },
+      "validation_ok": true
+    }
+  },
+  "delta_second_minus_first": {
+    "first": "socle",
+    "second": "variante",
+    "false_positives_per_scan": 0.354167,
+    "lesion_sensitivity": 0.021991
+  }
+}

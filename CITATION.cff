@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software or these model weights, please cite it as below."
 type: software
 title: "ednhemo: small-hemorrhage-aware intracranial hemorrhage detection on CT"
-version: 0.1.1
-date-released: 2026-11-27
+version: 0.1.2
+date-released: 2026-11-30
 license: MIT
 repository-code: "https://github.com/aimenachraff-jpg/ednhemo"
 url: "https://pypi.org/project/ednhemo/"

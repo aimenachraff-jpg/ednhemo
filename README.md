@@ -66,7 +66,7 @@ ednhemo scan.nii.gz
 ```
 
 ```text
-ednhemo 0.1.1
+ednhemo 0.1.2
 Input      : scan.nii.gz
 Model      : variante - Lot G model (small-lesion oversampling)
              Dice 0.540 | sensitivity 44.1% | false alarms/scan 3.78
